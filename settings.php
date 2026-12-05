@@ -39,7 +39,11 @@ if ($ADMIN->fulltree) {
         $choices[$name] = get_string('pluginname', 'auth_' . $name);
     }
     core_collator::asort($choices);
-    $settings->add(new admin_setting_configmulticheckbox('auth_passkeys/authmethods',
-        get_string('authmethods', 'auth_passkeys'), get_string('authmethods_desc', 'auth_passkeys'),
-        ['manual' => 1, 'email' => 1], $choices));
+    $settings->add(new admin_setting_configmulticheckbox(
+        'auth_passkeys/authmethods',
+        get_string('authmethods', 'auth_passkeys'),
+        get_string('authmethods_desc', 'auth_passkeys'),
+        ['manual' => 1, 'email' => 1],
+        $choices
+    ));
 }

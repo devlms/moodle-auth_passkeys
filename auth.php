@@ -92,7 +92,7 @@ class auth_plugin_passkeys extends auth_plugin_base {
         return [[
             'url' => new moodle_url('/auth/passkeys/login.php'),
             'iconurl' => new moodle_url('/auth/passkeys/pix/passkey.svg'),
-            'name' => get_string('signin', 'auth_passkeys'),
+            'name' => get_string('idpname', 'auth_passkeys'),
         ]];
     }
 }

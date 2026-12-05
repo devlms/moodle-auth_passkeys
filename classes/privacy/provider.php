@@ -60,11 +60,13 @@ class provider implements
      */
     public static function get_contexts_for_userid(int $userid): contextlist {
         $contextlist = new contextlist();
-        $contextlist->add_from_sql("SELECT ctx.id
+        $contextlist->add_from_sql(
+            "SELECT ctx.id
                                       FROM {context} ctx
                                       JOIN {auth_passkeys_cred} c ON c.userid = ctx.instanceid
                                      WHERE ctx.contextlevel = :level AND c.userid = :userid",
-            ['level' => CONTEXT_USER, 'userid' => $userid]);
+            ['level' => CONTEXT_USER, 'userid' => $userid]
+        );
         return $contextlist;
     }
 
@@ -76,8 +78,11 @@ class provider implements
     public static function get_users_in_context(userlist $userlist) {
         $context = $userlist->get_context();
         if ($context instanceof \context_user) {
-            $userlist->add_from_sql('userid', 'SELECT userid FROM {auth_passkeys_cred} WHERE userid = :userid',
-                ['userid' => $context->instanceid]);
+            $userlist->add_from_sql(
+                'userid',
+                'SELECT userid FROM {auth_passkeys_cred} WHERE userid = :userid',
+                ['userid' => $context->instanceid]
+            );
         }
     }
 
@@ -102,8 +107,10 @@ class provider implements
                 ];
             }
             if ($data) {
-                writer::with_context($context)->export_data([get_string('passkeys', 'auth_passkeys')],
-                    (object) ['passkeys' => $data]);
+                writer::with_context($context)->export_data(
+                    [get_string('passkeys', 'auth_passkeys')],
+                    (object) ['passkeys' => $data]
+                );
             }
         }
     }

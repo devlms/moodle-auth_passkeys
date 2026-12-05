@@ -141,8 +141,16 @@ class passkeys {
             $exclude[] = self::b64d($record->credentialid);
         }
         $webauthn = self::webauthn();
-        $options = $webauthn->getCreateArgs(self::user_handle($user->id), $user->username, fullname($user),
-            self::TIMEOUT, true, true, null, $exclude);
+        $options = $webauthn->getCreateArgs(
+            self::user_handle($user->id),
+            $user->username,
+            fullname($user),
+            self::TIMEOUT,
+            true,
+            true,
+            null,
+            $exclude
+        );
         self::remember_challenge('register', $webauthn->getChallenge(), $user->id);
         return $options;
     }
@@ -163,8 +171,14 @@ class passkeys {
             throw new login_failed('cannotadd');
         }
         try {
-            $data = self::webauthn()->processCreate(self::b64d($response['clientdata'] ?? ''),
-                self::b64d($response['attestation'] ?? ''), $challenge, true, true, false);
+            $data = self::webauthn()->processCreate(
+                self::b64d($response['clientdata'] ?? ''),
+                self::b64d($response['attestation'] ?? ''),
+                $challenge,
+                true,
+                true,
+                false
+            );
             self::check_origin(self::b64d($response['clientdata'] ?? ''));
         } catch (WebAuthnException $e) {
             throw new login_failed('notverified', $e->getMessage());
@@ -218,7 +232,9 @@ class passkeys {
      * @throws login_failed With the reason, after logging the failed attempt.
      */
     public static function verify_login(array $response): \stdClass {
-        global $DB;
+        global $CFG, $DB;
+        // Lockout functions live there, and the sign-in page does not load it otherwise.
+        require_once($CFG->libdir . '/authlib.php');
         $challenge = self::take_challenge('login', 0);
 
         $rawid = self::b64d($response['id'] ?? '');
@@ -246,8 +262,16 @@ class passkeys {
         $webauthn = self::webauthn();
         try {
             self::check_origin($clientdata);
-            $webauthn->processGet($clientdata, self::b64d($response['authdata'] ?? ''), self::b64d($response['signature'] ?? ''),
-                $record->publickey, $challenge, (int) $record->signcount, true, true);
+            $webauthn->processGet(
+                $clientdata,
+                self::b64d($response['authdata'] ?? ''),
+                self::b64d($response['signature'] ?? ''),
+                $record->publickey,
+                $challenge,
+                (int) $record->signcount,
+                true,
+                true
+            );
         } catch (WebAuthnException $e) {
             login_attempt_failed($user);
             self::log_failure($user, AUTH_LOGIN_FAILED);
@@ -314,13 +338,21 @@ class passkeys {
      * @return WebAuthn
      */
     private static function webauthn(): WebAuthn {
-        global $CFG, $SITE;
-        // Moodle 4.5 to 5.1 keep the library in lib/webauthn; 5.2 and later load it with Composer.
+        global $SITE;
+        self::load_library();
+        return new WebAuthn(format_string($SITE->fullname), self::rp_id(), ['none', 'packed', 'fido-u2f', 'apple',
+            'android-key', 'android-safetynet', 'tpm'], true);
+    }
+
+    /**
+     * Load the WebAuthn library: Moodle 4.5 to 5.1 keep it in lib/webauthn, 5.2 and later autoload it with Composer.
+     * Call before using any of its classes, ByteBuffer included.
+     */
+    private static function load_library(): void {
+        global $CFG;
         if (!class_exists(WebAuthn::class)) {
             require_once($CFG->libdir . '/webauthn/src/WebAuthn.php');
         }
-        return new WebAuthn(format_string($SITE->fullname), self::rp_id(), ['none', 'packed', 'fido-u2f', 'apple',
-            'android-key', 'android-safetynet', 'tpm'], true);
     }
 
     /**
@@ -352,10 +384,13 @@ class passkeys {
         global $SESSION;
         $pending = $SESSION->{self::SESSIONKEY} ?? null;
         unset($SESSION->{self::SESSIONKEY});
-        if (!is_array($pending) || $pending['purpose'] !== $purpose || (int) $pending['userid'] !== $userid
-                || $pending['time'] + self::TIMEOUT < time()) {
+        if (
+            !is_array($pending) || $pending['purpose'] !== $purpose || (int) $pending['userid'] !== $userid
+                || $pending['time'] + self::TIMEOUT < time()
+        ) {
             throw new login_failed('expired');
         }
+        self::load_library();
         return new ByteBuffer($pending['challenge']);
     }
 

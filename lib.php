@@ -31,8 +31,13 @@
  * @param stdClass $course
  * @param context_course $coursecontext
  */
-function auth_passkeys_extend_navigation_user_settings(navigation_node $navigation, stdClass $user, $usercontext,
-        stdClass $course, $coursecontext) {
+function auth_passkeys_extend_navigation_user_settings(
+    navigation_node $navigation,
+    stdClass $user,
+    $usercontext,
+    stdClass $course,
+    $coursecontext
+) {
     global $PAGE, $USER;
     if (!$PAGE->url->compare(new moodle_url('/user/preferences.php'), URL_MATCH_BASE)) {
         return;
@@ -41,14 +46,20 @@ function auth_passkeys_extend_navigation_user_settings(navigation_node $navigati
         return;
     }
     $own = $user->id == $USER->id && !\core\session\manager::is_loggedinas();
-    if ($own ? !\auth_passkeys\local\passkeys::user_can_use($user)
-            : !has_capability('moodle/user:update', context_system::instance())) {
+    if (
+        $own ? !\auth_passkeys\local\passkeys::user_can_use($user)
+            : !has_capability('moodle/user:update', context_system::instance())
+    ) {
         return;
     }
     $usernode = $navigation->find('useraccount', navigation_node::TYPE_CONTAINER);
     if ($usernode) {
-        $usernode->add(get_string('passkeys', 'auth_passkeys'),
-            new moodle_url('/auth/passkeys/manage.php', ['userid' => $user->id]), navigation_node::TYPE_SETTING,
-            null, 'auth_passkeys');
+        $usernode->add(
+            get_string('passkeys', 'auth_passkeys'),
+            new moodle_url('/auth/passkeys/manage.php', ['userid' => $user->id]),
+            navigation_node::TYPE_SETTING,
+            null,
+            'auth_passkeys'
+        );
     }
 }

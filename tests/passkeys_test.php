@@ -334,8 +334,10 @@ final class passkeys_test extends \advanced_testcase {
         $authenticator = $this->register($user);
         $this->setUser($user);
         $options = self::as_browser(passkeys::registration_options($user));
-        $this->assertSame(software_authenticator::b64e($authenticator->credentialid),
-            $options->publicKey->excludeCredentials[0]->id);
+        $this->assertSame(
+            software_authenticator::b64e($authenticator->credentialid),
+            $options->publicKey->excludeCredentials[0]->id
+        );
 
         $response = $authenticator->create($options, self::ORIGIN);
         $this->expectException(login_failed::class);
@@ -379,8 +381,10 @@ final class passkeys_test extends \advanced_testcase {
         $user = $this->getDataGenerator()->create_user();
         $sink = $this->redirectEvents();
         $this->register($user);
-        $events = array_values(array_filter($sink->get_events(),
-            fn($e) => $e instanceof \auth_passkeys\event\passkey_added));
+        $events = array_values(array_filter(
+            $sink->get_events(),
+            fn($e) => $e instanceof \auth_passkeys\event\passkey_added
+        ));
         $this->assertCount(1, $events);
         $this->assertEquals($user->id, $events[0]->relateduserid);
     }
