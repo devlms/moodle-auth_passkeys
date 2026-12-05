@@ -44,13 +44,13 @@
 
     {{#haspasskeys}}
     <table class="generaltable">
-        <caption class="visually-hidden sr-only">{{#str}} passkeys, auth_passkeys {{/str}}</caption>
+        <caption class="auth_passkeys-sronly">{{#str}} passkeys, auth_passkeys {{/str}}</caption>
         <thead>
             <tr>
                 <th scope="col">{{#str}} name, auth_passkeys {{/str}}</th>
                 <th scope="col">{{#str}} created, auth_passkeys {{/str}}</th>
                 <th scope="col">{{#str}} lastused, auth_passkeys {{/str}}</th>
-                <th scope="col"><span class="visually-hidden sr-only">{{#str}} remove, auth_passkeys {{/str}}</span></th>
+                <th scope="col"><span class="auth_passkeys-sronly">{{#str}} remove, auth_passkeys {{/str}}</span></th>
             </tr>
         </thead>
         <tbody>
@@ -59,7 +59,7 @@
                 <td>{{name}}</td>
                 <td>{{created}}</td>
                 <td>{{#lastused}}{{lastused}}{{/lastused}}{{^lastused}}<span class="text-muted">{{#str}} neverused, auth_passkeys {{/str}}</span>{{/lastused}}</td>
-                <td class="text-end text-right"><a href="{{removeurl}}" aria-label="{{removelabel}}">{{#str}} remove, auth_passkeys {{/str}}</a></td>
+                <td class="auth_passkeys-actions"><a href="{{removeurl}}" aria-label="{{removelabel}}">{{#str}} remove, auth_passkeys {{/str}}</a></td>
             </tr>
             {{/passkeys}}
         </tbody>
@@ -83,7 +83,7 @@
         <input type="hidden" name="action" value="add">
         <input type="hidden" name="clientdata" value="">
         <input type="hidden" name="attestation" value="">
-        <div class="mb-3 form-group">
+        <div class="mb-3">
             <label for="auth_passkeys-name">{{#str}} name, auth_passkeys {{/str}}</label>
             <input type="text" class="form-control" id="auth_passkeys-name" name="name" maxlength="100"
                 aria-describedby="auth_passkeys-namehelp" autocomplete="off">

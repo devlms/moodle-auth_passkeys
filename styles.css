@@ -5,3 +5,19 @@
 .auth_passkeys-add {
     max-width: 36rem;
 }
+
+.auth_passkeys-manage .auth_passkeys-actions {
+    text-align: end;
+}
+
+.auth_passkeys-sronly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
