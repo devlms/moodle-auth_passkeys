@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="auth/passkeys/db" VERSION="20261205" COMMENT="XMLDB file for Moodle auth/passkeys"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="auth_passkeys_cred" COMMENT="Passkeys people registered to sign in with">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="credhash" TYPE="char" LENGTH="64" NOTNULL="true" SEQUENCE="false" COMMENT="SHA-256 of the raw credential id, hex, for lookup"/>
+        <FIELD NAME="credentialid" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Credential id, base64url"/>
+        <FIELD NAME="publickey" TYPE="text" NOTNULL="true" SEQUENCE="false" COMMENT="Public key, PEM"/>
+        <FIELD NAME="signcount" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Name the person gave it"/>
+        <FIELD NAME="aaguid" TYPE="char" LENGTH="36" NOTNULL="false" SEQUENCE="false" COMMENT="Authenticator model id, if given"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timelastused" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="credhash" UNIQUE="true" FIELDS="credhash"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

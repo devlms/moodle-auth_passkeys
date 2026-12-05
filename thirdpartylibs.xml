@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>pix/passkey.svg</location>
+    <name>Tabler Icons (key)</name>
+    <description>Key icon on the login page button.</description>
+    <version>3.35.0</version>
+    <license>MIT</license>
+    <licenseversion></licenseversion>
+    <repository>https://github.com/tabler/tabler-icons</repository>
+    <copyrights>
+      <copyright>Copyright (c) 2020-2025 Pawel Kuna</copyright>
+    </copyrights>
+  </library>
+</libraries>
