@@ -11,6 +11,7 @@ Supports Moodle 4.5 LTS to 5.3.
 - **A Passkey button on the login page.** The browser shows the passkeys saved for the site; the person picks one and confirms with their fingerprint, face, screen lock or PIN. No username to type.
 - **A Passkeys page under Preferences** to add passkeys (with a name such as "Work laptop"), see when each was added and last used, and remove them.
 - **Admins can remove someone's passkeys**, for example after a phone is lost, from the same page (`/auth/passkeys/manage.php?userid=ID`, needs `moodle/user:update`). They cannot add passkeys for anyone.
+- **Passkeys can be required** for selected roles, also when somebody holds them only in a category or a course, and for site administrators. People get a reminder once per session for as long as the settings allow (14 days by default); after that, every page that needs a login leads to their Passkeys page until they have added one. Editing the own profile stays possible, because Moodle does not check the login there in the usual way. Other ways to log in keep working, so a lost device locks nobody out. Off by default.
 - **The same account checks as the password login:** deleted, suspended, unconfirmed or locked accounts are refused, failed passkey logins count towards the lockout threshold, and are logged as failed logins.
 - Uses the WebAuthn library Moodle already ships for its MFA factor. Nothing extra to install.
 
@@ -42,11 +43,12 @@ Supports Moodle 4.5 LTS to 5.3.
 1. Install the plugin.
 2. Site administration > Plugins > Authentication > Manage authentication: enable Passkeys.
 3. Optional, in its settings: which account types can use passkeys (default: Manual accounts and Email-based self-registration).
-4. People add a passkey under their Preferences > Passkeys, then use the Passkey button on the login page.
+4. Optional, in its settings: the roles that need a passkey, and how long people have to add one.
+5. People add a passkey under their Preferences > Passkeys, then use the Passkey button on the login page.
 
 ## Privacy
 
-The plugin stores, per passkey: the account, the name given to it, its public key and credential id, and when it was added and last used. The private key never leaves the person's device. Passkeys are exported and deleted with privacy requests, and deleted with the account.
+The plugin stores, per passkey: the account, the name given to it, its public key and credential id, and when it was added and last used. For people who need a passkey it also stores when they were first asked. The private key never leaves the person's device. Passkeys are exported and deleted with privacy requests, and deleted with the account.
 
 ## Tests
 

@@ -65,6 +65,18 @@ class behat_auth_passkeys extends behat_base {
     }
 
     /**
+     * Require passkeys of managers.
+     *
+     * @Given /^managers need a passkey within "(?P<days>\d+)" days$/
+     * @param string $days
+     */
+    public function managers_need_a_passkey_within_days(string $days): void {
+        global $DB;
+        set_config('requiredroles', $DB->get_field('role', 'id', ['shortname' => 'manager'], MUST_EXIST), 'auth_passkeys');
+        set_config('requiredgrace', $days * DAYSECS, 'auth_passkeys');
+    }
+
+    /**
      * Open someone's Passkeys page.
      *
      * @Given /^I am on the passkeys page of "(?P<username>(?:[^"]|\\")*)"$/

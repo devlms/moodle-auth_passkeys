@@ -67,6 +67,18 @@ final class provider_test extends provider_testcase {
         $this->assertStringNotContainsString('PUBLIC KEY', json_encode($data));
     }
 
+    public function test_export_gives_when_a_passkey_was_first_required(): void {
+        [$user, $other] = $this->setup_passkeys();
+        set_user_preference(\auth_passkeys\local\requirement::PREFERENCE, 1796000000, $user);
+        provider::export_user_preferences($user->id);
+        provider::export_user_preferences($other->id);
+        $exported = writer::with_context(\context_system::instance())->get_user_preferences('auth_passkeys');
+        $this->assertSame(
+            \core_privacy\local\request\transform::datetime(1796000000),
+            $exported->{\auth_passkeys\local\requirement::PREFERENCE}->value
+        );
+    }
+
     public function test_delete_for_user_keeps_others(): void {
         global $DB;
         [$user, $other] = $this->setup_passkeys();

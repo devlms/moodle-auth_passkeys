@@ -24,6 +24,7 @@
 
 use auth_passkeys\local\login_failed;
 use auth_passkeys\local\passkeys;
+use auth_passkeys\local\requirement;
 
 require(__DIR__ . '/../../config.php');
 
@@ -124,6 +125,7 @@ echo $OUTPUT->render_from_template('auth_passkeys/manage', [
         : get_string('nopasskeysother', 'auth_passkeys', fullname($user)),
     'haspasskeys' => !empty($rows),
     'passkeys' => $rows,
+    'required' => $own ? requirement::message($user) : '',
     'canadd' => $canadd,
     'cannotadd' => $own && !$canadd,
     'actionurl' => $url->out(false),

@@ -16,6 +16,7 @@
 
 namespace auth_passkeys\privacy;
 
+use auth_passkeys\local\requirement;
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
@@ -34,7 +35,8 @@ use core_privacy\local\request\writer;
 class provider implements
     \core_privacy\local\metadata\provider,
     \core_privacy\local\request\core_userlist_provider,
-    \core_privacy\local\request\plugin\provider {
+    \core_privacy\local\request\plugin\provider,
+    \core_privacy\local\request\user_preference_provider {
     /**
      * What is stored.
      *
@@ -49,7 +51,25 @@ class provider implements
             'timecreated' => 'privacy:metadata:cred:timecreated',
             'timelastused' => 'privacy:metadata:cred:timelastused',
         ], 'privacy:metadata:cred');
+        $collection->add_user_preference(requirement::PREFERENCE, 'privacy:metadata:preference:requiredsince');
         return $collection;
+    }
+
+    /**
+     * Export when a person was first asked to add a passkey.
+     *
+     * @param int $userid
+     */
+    public static function export_user_preferences(int $userid) {
+        $since = get_user_preferences(requirement::PREFERENCE, null, $userid);
+        if ($since !== null) {
+            writer::export_user_preference(
+                'auth_passkeys',
+                requirement::PREFERENCE,
+                transform::datetime($since),
+                get_string('privacy:metadata:preference:requiredsince', 'auth_passkeys')
+            );
+        }
     }
 
     /**

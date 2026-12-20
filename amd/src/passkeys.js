@@ -76,13 +76,14 @@ const showError = (form, message) => {
  * The message for a browser error. A cancelled or timed out prompt needs no alarm, just another try.
  *
  * @param {Error} error
+ * @param {string} fallback String key for every error without a message of its own.
  * @returns {Promise<string>}
  */
-const messageFor = (error) => {
+const messageFor = (error, fallback) => {
     if (error && error.name === 'InvalidStateError') {
         return getString('error:alreadyadded', 'auth_passkeys');
     }
-    return getString('error:notverified', 'auth_passkeys');
+    return getString(fallback, 'auth_passkeys');
 };
 
 /**
@@ -131,7 +132,7 @@ export const signIn = async(options) => {
         } catch (error) {
             status.classList.add('d-none');
             button.disabled = false;
-            showError(form, await messageFor(error));
+            showError(form, await messageFor(error, 'error:notused'));
         }
     });
 };
@@ -168,7 +169,7 @@ export const register = async(options) => {
             HTMLFormElement.prototype.submit.call(form);
         } catch (error) {
             button.disabled = false;
-            showError(form, await messageFor(error));
+            showError(form, await messageFor(error, 'error:notverified'));
         }
     });
 };

@@ -22,6 +22,7 @@
     Example context (json):
     {
         "own": true,
+        "required": "Your account needs a passkey. You can add it until Sunday, 3 January 2027, 12:00.",
         "intro": "A passkey lets you sign in without typing your password.",
         "empty": "No passkeys yet.",
         "haspasskeys": true,
@@ -40,6 +41,9 @@
     }
 }}
 <div class="auth_passkeys-manage">
+    {{#required}}
+    <div class="alert alert-warning">{{required}}</div>
+    {{/required}}
     <p>{{intro}}</p>
 
     {{#haspasskeys}}

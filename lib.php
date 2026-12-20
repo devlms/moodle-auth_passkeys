@@ -63,3 +63,22 @@ function auth_passkeys_extend_navigation_user_settings(
         );
     }
 }
+
+/**
+ * Ask people who need a passkey to add one.
+ *
+ * @param mixed $courseorid
+ * @param bool|null $autologinguest
+ * @param mixed $cm
+ * @param bool|null $setwantsurltome
+ * @param bool|null $preventredirect
+ */
+function auth_passkeys_after_require_login(
+    $courseorid = null,
+    $autologinguest = null,
+    $cm = null,
+    $setwantsurltome = null,
+    $preventredirect = null
+): void {
+    \auth_passkeys\local\requirement::check((bool) $preventredirect);
+}

@@ -306,9 +306,10 @@ class passkeys {
      * @throws \dml_missing_record_exception When the passkey is not that user's.
      */
     public static function remove(int $userid, int $id): void {
-        global $DB;
+        global $DB, $SESSION;
         $record = $DB->get_record('auth_passkeys_cred', ['id' => $id, 'userid' => $userid], '*', MUST_EXIST);
         $DB->delete_records('auth_passkeys_cred', ['id' => $record->id]);
+        unset($SESSION->auth_passkeys_notrequired);
         \auth_passkeys\event\passkey_removed::create([
             'objectid' => $record->id,
             'relateduserid' => $userid,

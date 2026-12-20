@@ -46,4 +46,26 @@ if ($ADMIN->fulltree) {
         ['manual' => 1, 'email' => 1],
         $choices
     ));
+
+    $choices = [\auth_passkeys\local\requirement::ADMINS => get_string('administrator')];
+    foreach (role_get_names(context_system::instance()) as $role) {
+        // Nobody is assigned these roles, they apply to everybody.
+        if (!in_array($role->archetype, ['guest', 'user', 'frontpage'], true)) {
+            $choices[$role->id] = $role->localname;
+        }
+    }
+    $settings->add(new admin_setting_configmulticheckbox(
+        'auth_passkeys/requiredroles',
+        get_string('requiredroles', 'auth_passkeys'),
+        get_string('requiredroles_desc', 'auth_passkeys'),
+        [],
+        $choices
+    ));
+    $settings->add(new admin_setting_configduration(
+        'auth_passkeys/requiredgrace',
+        get_string('requiredgrace', 'auth_passkeys'),
+        get_string('requiredgrace_desc', 'auth_passkeys'),
+        \auth_passkeys\local\requirement::DEFAULT_GRACE,
+        DAYSECS
+    ));
 }
