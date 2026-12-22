@@ -25,6 +25,7 @@ defined('MOODLE_INTERNAL') || die();
 global $CFG;
 require_once(__DIR__ . '/fixtures/software_authenticator.php');
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\auth_passkeys\local\passkeys::class)]
 /**
  * Tests for registering passkeys and signing in with them, against the real WebAuthn library.
  *

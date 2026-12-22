@@ -22,6 +22,7 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use core_privacy\tests\provider_testcase;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\auth_passkeys\privacy\provider::class)]
 /**
  * Privacy tests for auth_passkeys.
  *

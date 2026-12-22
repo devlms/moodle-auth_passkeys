@@ -72,4 +72,5 @@ $string['settingsintro'] = 'Turn this method on in Manage authentication. A Pass
 $string['signin'] = 'Log in with a passkey';
 $string['signinhelp'] = 'Your browser shows the passkeys saved for this site. Choose yours and confirm with your fingerprint, face, screen lock or security key PIN.';
 $string['signinwaiting'] = 'Waiting for your passkey...';
+$string['turnedoff'] = 'Passkeys are turned off on this site. An administrator can turn them on in Site administration > Plugins > Authentication > Manage authentication.';
 $string['usepasskey'] = 'Use your passkey';

@@ -41,7 +41,7 @@ if (!$own) {
     require_capability('moodle/user:update', context_system::instance());
 }
 if (!passkeys::enabled()) {
-    throw new moodle_exception('needshttps', 'auth_passkeys');
+    throw new moodle_exception(passkeys::secure_origin() ? 'turnedoff' : 'needshttps', 'auth_passkeys');
 }
 
 $url = new moodle_url('/auth/passkeys/manage.php', ['userid' => $user->id]);

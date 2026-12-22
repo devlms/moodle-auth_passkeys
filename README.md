@@ -6,6 +6,8 @@ Moodle has had passkeys since 4.3, but only as a second factor in multi-factor a
 
 Supports Moodle 4.5 LTS to 5.3.
 
+![The Passkeys page: each passkey with the day it was added and last used, and a form to add one.](docs/screenshots/passkeys.png)
+
 ## What it does
 
 - **A Passkey button on the login page.** The browser shows the passkeys saved for the site; the person picks one and confirms with their fingerprint, face, screen lock or PIN. No username to type.
