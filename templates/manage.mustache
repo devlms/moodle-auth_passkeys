@@ -43,23 +43,23 @@
     <p>{{intro}}</p>
 
     {{#haspasskeys}}
-    <table role="table" class="table generaltable auth_passkeys-table">
+    <table class="table generaltable auth_passkeys-table">
         <caption class="auth_passkeys-sronly">{{#str}} passkeys, auth_passkeys {{/str}}</caption>
-        <thead role="rowgroup">
-            <tr role="row">
-                <th scope="col" role="columnheader">{{#str}} name, auth_passkeys {{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}} created, auth_passkeys {{/str}}</th>
-                <th scope="col" role="columnheader">{{#str}} lastused, auth_passkeys {{/str}}</th>
-                <th scope="col" role="columnheader"><span class="auth_passkeys-sronly">{{#str}} remove, auth_passkeys {{/str}}</span></th>
+        <thead>
+            <tr>
+                <th scope="col">{{#str}} name, auth_passkeys {{/str}}</th>
+                <th scope="col">{{#str}} created, auth_passkeys {{/str}}</th>
+                <th scope="col">{{#str}} lastused, auth_passkeys {{/str}}</th>
+                <th scope="col"><span class="auth_passkeys-sronly">{{#str}} remove, auth_passkeys {{/str}}</span></th>
             </tr>
         </thead>
-        <tbody role="rowgroup">
+        <tbody>
             {{#passkeys}}
-            <tr role="row">
-                <td role="cell">{{name}}</td>
-                <td role="cell" data-label="{{#str}}created, auth_passkeys{{/str}}">{{created}}</td>
-                <td role="cell" data-label="{{#str}}lastused, auth_passkeys{{/str}}">{{#lastused}}{{lastused}}{{/lastused}}{{^lastused}}<span class="text-muted">{{#str}} neverused, auth_passkeys {{/str}}</span>{{/lastused}}</td>
-                <td role="cell" class="auth_passkeys-actions"><a href="{{removeurl}}" aria-label="{{removelabel}}">{{#str}} remove, auth_passkeys {{/str}}</a></td>
+            <tr>
+                <td>{{name}}</td>
+                <td data-label="{{#str}}created, auth_passkeys{{/str}}">{{created}}</td>
+                <td data-label="{{#str}}lastused, auth_passkeys{{/str}}">{{#lastused}}{{lastused}}{{/lastused}}{{^lastused}}<span class="text-muted">{{#str}} neverused, auth_passkeys {{/str}}</span>{{/lastused}}</td>
+                <td class="auth_passkeys-actions"><a href="{{removeurl}}" aria-label="{{removelabel}}">{{#str}} remove, auth_passkeys {{/str}}</a></td>
             </tr>
             {{/passkeys}}
         </tbody>
